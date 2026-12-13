@@ -8,17 +8,27 @@ Use Bash on Linux, macOS or WSL2 with Git, Python 3.9+, and a running Docker eng
 
 HybridSearch 0.1.4 or later is required. Setup reuses a compatible command on PATH or in `~/.local/bin`. Otherwise it asks before running the official installer for 0.1.4. This requires curl, access to GitHub and GHCR, and disk space for the shared image and BGE-M3 model. The installer verifies and reuses an existing model volume. Declining or failing installation stops project creation.
 
-Run this command from the directory where you want the new project. Replace `my-project` with the name of a directory that does not exist yet.
+Run the installer from the parent directory. Replace `my-project` with a new directory name.
 
 ```bash
-bash -c '
-  set -e
-  template=$(mktemp -d)
-  cleanup() { rm -rf -- "$template"; }
-  trap cleanup EXIT
-  git clone --quiet --depth 1 https://github.com/labyla/get-that-quick.git "$template"
-  bash "$template/init.sh" "$1"
-' -- my-project
+curl -fsSL https://raw.githubusercontent.com/labyla/get-that-quick/main/install.sh | bash -s -- my-project
+```
+
+You can use an absolute or relative path, including spaces. The parent directory must exist. Use `--ref` to select a branch, tag, or full commit hash. The default is `main`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/labyla/get-that-quick/main/install.sh | bash -s -- "$HOME/My Project"
+curl -fsSL https://raw.githubusercontent.com/labyla/get-that-quick/main/install.sh | bash -s -- --ref 0c10dfe6168ca90405672982c854f71f6272b8f7 ./pinned-project
+```
+
+The installer downloads the selected template into a temporary directory and runs its `init.sh`. HybridSearch installation requires confirmation through a terminal. For unattended setup, install a compatible HybridSearch version first.
+
+To inspect the template before running setup, clone it manually and create your project alongside it.
+
+```bash
+git clone https://github.com/labyla/get-that-quick.git
+cd get-that-quick
+bash init.sh ../my-project
 ```
 
 If prompted, add the wrapper to your shell with `export PATH="$HOME/.local/bin:$PATH"`. The new project starts with independent Git history and fresh memory.
