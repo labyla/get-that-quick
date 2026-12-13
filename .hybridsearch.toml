@@ -1,0 +1,24 @@
+[indexing]
+# Hidden paths are skipped relative to each root. Both roots share one index.
+roots = [".", ".agents"]
+ignore_files = [".gitignore"]
+extensions = [
+  "md", "markdown", "rst", "txt", "adoc", "mdx",
+  "py", "pyi", "js", "jsx", "mjs", "cjs", "ts", "tsx", "vue", "svelte",
+  "html", "css", "scss", "go", "rs", "java", "kt", "scala", "swift",
+  "c", "h", "cc", "cpp", "hpp", "cs", "rb", "php", "dart", "lua", "sql",
+  "sh", "bash", "zsh", "ps1", "json", "jsonc", "toml", "yaml", "yml",
+  "ini", "cfg", "conf", "xml", "properties", "proto", "graphql",
+]
+# Gitignore patterns are relative to each root. Reserve progress/ for task memory.
+include = ["**", "!/progress/**", "/progress/TASKS.md", "/progress/*/HISTORY.md"]
+exclude = [
+  ".git/", "node_modules/", "vendor/", "third_party/", "venv/", "__pycache__/",
+  "dist/", "build/", "target/", "out/", "coverage/", "generated/", "bin/", "obj/",
+  "*.min.js", "*.min.css", "*.generated.*", "*.gen.*", "*.pb.go", "*.g.dart",
+  "package-lock.json", "pnpm-lock.yaml", "yarn.lock",
+  "*[Ss]ecret*", "*[Cc]redential*", "*[Pp]rivate[-_][Kk]ey*", "auth.json",
+  "service-account*.json", "service_account*.json", "*.env", "*.pem", "*.key",
+  "AGENTS.md", "CLAUDE.md", "USER_INSTRUCTIONS.md", "STATE.md", "/skills/",
+  "/init.sh", "/queries.json",
+]

@@ -1,0 +1,4 @@
+# Project bootstrap history
+
+- <a id="h-001"></a> H-001 · 2026-12-09 · module:bootstrap topic:initializer topic:scaffold · Added a README command and an initializer that copies the scaffold, seeds memory, and initializes an independent Git repository → copying the whole template would carry source metadata and task records; the README uses a temporary clone and an explicit file allowlist → `README.md`, `init.sh`; verified creation from another directory, memory startup, destination collision handling, and cleanup with a broken template fixture.
+- <a id="h-002"></a> H-002 · 2026-12-14 · module:bootstrap topic:release · Consolidated the starter replacement, memory, skills and search configuration for release → the changes share files across tasks, so the complete candidate requires independent review against the original template → `README.md`, `init.sh`, `.agents/`, `.hybridsearch.toml`, and the Git history of `main`.

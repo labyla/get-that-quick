@@ -1,0 +1,3 @@
+# Project workflow exits history
+
+- <a id="h-001"></a> H-001 · 2026-12-09 · module:agent-workflow topic:review-retries topic:dirty-worktree topic:planning · Bounded review retries, added dirty-start checks and planning exits, and showed the unfinished-development loop → repeating checks or changing an ambiguous dirty checkout can lose progress or user edits; stashing or making a work-in-progress commit remains a separate decision → `README.md`, `WORKFLOW.md`, `memory.py`, `grilling/SKILL.md`, and `validate-commit/SKILL.md`; verified branch and base changes, preserved dirty files and index, size check, and diagram transitions.

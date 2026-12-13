@@ -1,0 +1,5 @@
+# Project memory history
+
+- <a id="h-001"></a> H-001 · 2026-12-09 · module:agent-memory topic:resume topic:context-budget · Added bounded startup, task checkpoints, and size checks → a startup archive would grow with the number of tasks, so archive lookup is explicit → `resume.sh` and `check_memory.sh`; o200k_base measured 395 and 396 startup tokens with 10 and 1,000 archived tasks, and 1,418 English and 1,747 Russian tokens near the character limits.
+- <a id="h-002"></a> H-002 · 2026-12-09 · module:agent-memory topic:git-verification · Recheck checkpoints against Git changes → archiving progress advances HEAD even when project files are identical; compare project changes before requiring a new checkpoint → `memory.py`; verified with memory-only, dirty-worktree, and project-change fixtures.
+- <a id="h-003"></a> H-003 · 2026-12-09 · module:agent-memory topic:user-guidance · Save standing instructions immediately and save directly stated preferences without separate approval → deferring instructions until task closure can lose guidance between chats; confirm inferred preferences before saving → `.agents/AGENTS.md`, `.agents/progress/WORKFLOW.md`.
